@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Admin Dashboard</h2>
+            <p class="text-muted mb-0">Welcome, <strong>{{ session.get('user').name }}</strong>! Here's your fleet's overview.</p>
+        </div>
+        <div>
+            <a href="{{ url_for('admin_expenditure') }}" class="btn btn-primary"><i class="fas fa-plus me-2"></i>New Report</a>
+        </div>
+    </div>
+
+    <!-- New Stat Cards -->
+    <div class="row mt-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="stat-card">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total Ships</div>
+                            <div class="h3 mb-0 fw-bold text-gray-800">{{ total_ships }}</div>
+                        </div>
+                        <div class="col-auto stat-icon">
+                            <i class="fas fa-anchor"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="stat-card">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Registered Users</div>
+                            <div class="h3 mb-0 fw-bold text-gray-800">{{ total_users }}</div>
+                        </div>
+                        <div class="col-auto stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="stat-card">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">Total Expenses</div>
+                            <div class="h3 mb-0 fw-bold text-gray-800">${{ "{:,.2f}".format(total_expenses) }}</div>
+                        </div>
+                        <div class="col-auto stat-icon">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="stat-card">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Pending Complaints</div>
+                            <div class="h3 mb-0 fw-bold text-gray-800">{{ pending_complaints }}</div>
+                        </div>
+                        <div class="col-auto stat-icon">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity Table -->
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="saas-card">
+                <h4 class="fw-bold mb-4">Recent Activity</h4>
+                
+                <div class="table-responsive-wrapper mt-4">
+                    <table class="table saas-table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th>User</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for complaint in recent_complaints %}
+                            <tr>
+                                <td><span class="badge bg-primary-soft text-primary rounded-pill">Complaint</span></td>
+                                <td>{{ complaint.description }}</td>
+                                <td>{{ complaint.user_name }}</td>
+                                <td>{{ complaint.date }}</td>
+                                <td>
+                                    {% if complaint.status == 'pending' %}
+                                        <span class="badge bg-warning text-dark rounded-pill">Pending</span>
+                                    {% else %}
+                                        <span class="badge bg-success text-white rounded-pill">{{ complaint.status }}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">No recent activity found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

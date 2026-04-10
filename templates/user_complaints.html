@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid">
+    <div class="mb-4">
+        <h2 class="fw-bold">Report an Issue</h2>
+        <p class="text-muted">Log mechanical failures or operational issues directly to administration.</p>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <div class="saas-card">
+                <h4 class="fw-bold mb-4">New Report</h4>
+                <form method="POST" action="{{ url_for('user_complaints') }}">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Description of Issue</label>
+                        <textarea class="form-control p-2" name="description" rows="5" placeholder="Please provide specific details..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-danger w-100 py-2 fw-bold"><i class="fas fa-paper-plane me-2"></i> Submit Alert</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="table-responsive-wrapper">
+                <table class="table saas-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>NLP Urgency</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for c in complaints %}
+                        <tr>
+                            <td style="white-space: nowrap;">{{ c.date.split(' ')[0] }}</td>
+                            <td>{{ c.description }}</td>
+                            <td>
+                                {% if c.urgency == 'Critical' %}<span class="badge bg-danger rounded-pill"><i class="fas fa-exclamation-triangle"></i> Critical</span>
+                                {% elif c.urgency == 'High' %}<span class="badge bg-warning text-dark rounded-pill">High</span>
+                                {% else %}<span class="badge bg-info-soft text-info rounded-pill">Low</span>{% endif %}
+                            </td>
+                            <td>
+                                {% if c.status == 'pending' %}
+                                    <span class="badge bg-secondary rounded-pill">Pending</span>
+                                {% elif c.status == 'resolved' %}
+                                    <span class="badge bg-success rounded-pill">Resolved</span>
+                                {% else %}
+                                    <span class="badge bg-primary rounded-pill">{{ c.status|capitalize }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-4">No reports submitted yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

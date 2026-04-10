@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Manage Ships</h2>
+            <p class="text-muted mb-0">Add new ships to your fleet and view existing ones.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Add Ship Form -->
+        <div class="col-lg-4 mb-4">
+            <div class="saas-card">
+                <h4 class="fw-bold mb-4">Add New Ship</h4>
+                <form method="POST" action="{{ url_for('admin_ships') }}">
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-bold">Ship Name</label>
+                        <input type="text" class="form-control p-2" id="name" name="name" placeholder="e.g., The Voyager" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="capacity" class="form-label fw-bold">Capacity (TEU)</label>
+                        <input type="number" class="form-control p-2" id="capacity" name="capacity" placeholder="e.g., 18000" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="cost" class="form-label fw-bold">Daily Operating Cost ($)</label>
+                        <input type="number" step="0.01" class="form-control p-2" id="cost" name="cost" placeholder="e.g., 25000.00" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 mt-3 py-2">Add Ship</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Ships Table -->
+        <div class="col-lg-8">
+            <div class="table-responsive-wrapper">
+                <table class="table saas-table">
+                    <thead>
+                        <tr>
+                            <th>Ship Name</th>
+                            <th>Capacity (TEU)</th>
+                            <th>Daily Cost</th>
+                            <th>AI Maint. (Days)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for ship in ships %}
+                        <tr>
+                            <td><strong>{{ ship.name }}</strong></td>
+                            <td>{{ "{:,.0f}".format(ship.capacity|int) }}</td>
+                            <td>${{ "{:,.2f}".format(ship.cost|float) }}</td>
+                            <td>
+                                {% if ship.ai_maintenance_days < 15 %}<span class="badge bg-danger rounded-pill">{{ ship.ai_maintenance_days }} Days</span>
+                                {% elif ship.ai_maintenance_days < 30 %}<span class="badge bg-warning text-dark rounded-pill">{{ ship.ai_maintenance_days }} Days</span>
+                                {% else %}<span class="badge bg-success rounded-pill">{{ ship.ai_maintenance_days }} Days</span>{% endif %}
+                            </td>
+                            <td><a href="{{ url_for('delete_ship', ship_id=ship._id) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure?');"><i class="fas fa-trash"></i></a></td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="5" class="text-center text-muted py-5">No ships found. Add one to get started!</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,406 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-15px); }
+        100% { transform: translateY(0px); }
+    }
+    .hero-img-container {
+        transform: perspective(1000px) rotateY(-15deg) rotateX(5deg);
+        transition: transform 0.5s ease;
+    }
+    .hero-img-container:hover {
+        transform: perspective(1000px) rotateY(-5deg) rotateX(2deg);
+    }
+</style>
+
+<!-- Modern Hero Section -->
+<section class="aurora-bg text-white position-relative overflow-hidden" style="padding: 180px 0 120px; min-height: 90vh; display: flex; align-items: center;">
+    <div class="container position-relative" style="z-index: 1;">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 text-center text-lg-start">
+                <div class="badge bg-primary-soft text-primary rounded-pill px-3 py-2 mb-4 d-inline-flex align-items-center gap-2" style="border: 1px solid rgba(79, 70, 229, 0.3);">
+                    <span class="spinner-grow spinner-grow-sm text-primary" role="status" style="width: 0.5rem; height: 0.5rem;"></span>
+                    CargoERP 2.0 is Live
+                </div>
+                <h1 class="display-3 fw-bolder mb-4 lh-sm" style="letter-spacing: -2px;">
+                    The Operating System for <br><span class="gradient-text">Global Fleets</span>
+                </h1>
+                <p class="lead mb-5 text-light opacity-75 mx-auto mx-lg-0" style="max-width: 550px;">
+                    Unify your maritime operations, automate financial compliance, and prevent mechanical failures before they happen with our AI-driven NoSQL architecture.
+                </p>
+                <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3">
+                    <a href="{{ url_for('signup') }}" class="btn btn-primary btn-lg rounded-pill btn-glow px-5 py-3 fw-bold d-flex align-items-center justify-content-center gap-2">
+                        Start Free Trial <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#features" class="btn btn-outline-light btn-lg rounded-pill px-5 py-3 fw-bold" style="border-width: 2px;">
+                        Explore Features
+                    </a>
+                </div>
+                <div class="mt-4 d-flex flex-wrap justify-content-center justify-content-lg-start gap-4 opacity-75">
+                    <div class="d-flex align-items-center gap-2"><i class="fas fa-check-circle text-success"></i> <small>No credit card required</small></div>
+                    <div class="d-flex align-items-center gap-2"><i class="fas fa-check-circle text-success"></i> <small>Setup in minutes</small></div>
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block">
+                <div class="position-relative">
+                    <!-- Decorative background glow -->
+                    <div class="position-absolute top-50 start-50 translate-middle bg-primary rounded-circle" style="width: 450px; height: 450px; filter: blur(120px); opacity: 0.3;"></div>
+                    
+                    <!-- Hero Image / Dashboard Mockup -->
+                    <div class="hero-img-container position-relative">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1200" alt="Dashboard Preview" class="img-fluid rounded-4 shadow-lg border border-secondary" style="border-width: 2px !important; border-color: rgba(255,255,255,0.1) !important;">
+                        
+                        <!-- Floating Element 1 -->
+                        <div class="position-absolute top-0 start-0 translate-middle p-3 bg-white rounded-4 shadow-lg" style="animation: float 6s ease-in-out infinite;">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-success-soft p-3 rounded-circle text-success" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;"><i class="fas fa-ship fs-5"></i></div>
+                                <div class="text-start">
+                                    <h6 class="text-dark fw-bold mb-0">Stella Marine</h6>
+                                    <small class="text-success fw-bold">Status: Active</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating Element 2 -->
+                        <div class="position-absolute bottom-0 end-0 p-3 bg-dark border border-secondary rounded-4 shadow-lg" style="animation: float 5s ease-in-out infinite reverse; transform: translate(20%, 20%); border-color: rgba(255,255,255,0.1) !important;">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-primary-soft p-3 rounded-circle text-primary" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;"><i class="fas fa-chart-line fs-5"></i></div>
+                                <div class="text-start">
+                                    <h6 class="text-white fw-bold mb-0">OpEx Reduced</h6>
+                                    <small class="text-light opacity-75">-15.4% this month</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Social Proof -->
+<section class="py-4 border-bottom bg-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-12">
+                <p class="text-center mb-3 fw-bold text-uppercase text-muted" style="letter-spacing: 1px; font-size: 0.85rem;">Trusted by Global Industry Leaders</p>
+                <div class="d-flex flex-wrap justify-content-center align-items-center gap-4 gap-md-5 opacity-50 grayscale">
+                    <h4 class="mb-0 fw-bold font-monospace"><i class="fas fa-water me-2"></i>OCEANIC</h4>
+                    <h4 class="mb-0 fw-bold font-monospace"><i class="fas fa-compass me-2"></i>STELLA MARINE</h4>
+                    <h4 class="mb-0 fw-bold font-monospace"><i class="fas fa-globe-americas me-2"></i>GLOBAL FREIGHT</h4>
+                    <h4 class="mb-0 fw-bold font-monospace"><i class="fas fa-anchor me-2"></i>APEX VOYAGE</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Us Section -->
+<section class="saas-section bg-light" id="why-us">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="position-relative">
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=800" alt="Container Ship" class="img-fluid rounded-4 shadow-lg object-fit-cover" style="height: 500px; width: 100%;">
+                    <div class="position-absolute bottom-0 end-0 bg-white p-4 rounded-4 shadow m-4" style="max-width: 250px;">
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <div class="bg-success-soft text-success p-2 rounded-circle"><i class="fas fa-arrow-trend-up"></i></div>
+                            <h3 class="fw-bold mb-0">99.9%</h3>
+                        </div>
+                        <p class="text-muted mb-0 small fw-bold">Fleet Uptime Guaranteed</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <h6 class="text-primary fw-bold text-uppercase tracking-wide mb-2">Why Choose CargoERP?</h6>
+                <h2 class="display-6 fw-bold mb-4 text-dark" style="letter-spacing: -1px;">Leave Legacy Systems in the Wake.</h2>
+                <p class="lead text-muted mb-4">Traditional logistics software relies on fragmented spreadsheets and delayed manual reporting. We built CargoERP to unify your operations in real-time.</p>
+                
+                <div class="d-flex align-items-start mb-4">
+                    <div class="icon-box flex-shrink-0 me-3 bg-primary text-white" style="width: 48px; height: 48px; border-radius: 12px; font-size: 20px;"><i class="fas fa-bolt"></i></div>
+                    <div>
+                        <h5 class="fw-bold mb-1">Blazing Fast NoSQL Database</h5>
+                        <p class="text-muted mb-0">Our MongoDB backbone ensures complex cargo manifests and transaction histories load instantly without complex SQL JOIN delays.</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-start mb-4">
+                    <div class="icon-box flex-shrink-0 me-3 bg-primary text-white" style="width: 48px; height: 48px; border-radius: 12px; font-size: 20px;"><i class="fas fa-lock"></i></div>
+                    <div>
+                        <h5 class="fw-bold mb-1">Enterprise-Grade Security</h5>
+                        <p class="text-muted mb-0">Strict role-based access control securely isolates administrative financial modules from standard crew operating portals.</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-start mb-4">
+                    <div class="icon-box flex-shrink-0 me-3 bg-primary text-white" style="width: 48px; height: 48px; border-radius: 12px; font-size: 20px;"><i class="fas fa-cloud"></i></div>
+                    <div>
+                        <h5 class="fw-bold mb-1">Seamless Cloud Synchronization</h5>
+                        <p class="text-muted mb-0">Deploy effortlessly across your existing infrastructure. Data syncs continuously from ship to shore, even in low-bandwidth maritime environments.</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-start">
+                    <div class="icon-box flex-shrink-0 me-3 bg-primary text-white" style="width: 48px; height: 48px; border-radius: 12px; font-size: 20px;"><i class="fas fa-headset"></i></div>
+                    <div>
+                        <h5 class="fw-bold mb-1">24/7 Dedicated Global Support</h5>
+                        <p class="text-muted mb-0">Our team of maritime software experts is available around the clock to assist your fleet managers and resolve operational blockers instantly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Core Capabilities Grid (Features) -->
+<section class="saas-section aurora-bg" id="features">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h6 class="text-secondary fw-bold text-uppercase mb-2">Next-Gen Tools</h6>
+            <h2 class="display-5 fw-bold text-white" style="letter-spacing: -1px;">Core Capabilities</h2>
+        </div>
+        
+        <div class="bento-grid">
+            <!-- Large Feature 1 -->
+            <div class="feature-card bento-item-large">
+                <div class="icon-box text-white mb-4"><i class="fas fa-satellite-dish"></i></div>
+                <h3 class="fw-bold mb-3 text-white">Centralized Fleet Command</h3>
+                <p class="text-light opacity-75 fs-5">Monitor your entire shipping roster from a single glass pane. Track capacities, operational costs, and crew assignments effortlessly across international waters.</p>
+            </div>
+            
+            <!-- Small Feature 1 -->
+            <div class="feature-card">
+                <div class="icon-box text-white mb-4"><i class="fas fa-brain"></i></div>
+                <h4 class="fw-bold mb-2 text-white">NLP Intelligence</h4>
+                <p class="text-light opacity-75">Automated Natural Language Processing instantly categorizes crew complaints by urgency and sentiment.</p>
+            </div>
+
+            <!-- Small Feature 2 -->
+            <div class="feature-card">
+                <div class="icon-box text-white mb-4"><i class="fas fa-chart-line"></i></div>
+                <h4 class="fw-bold mb-2 text-white">AI Finance Risks</h4>
+                <p class="text-light opacity-75">Algorithms dynamically assess client invoice payment risks to prevent corporate capital leakage.</p>
+            </div>
+
+            <!-- Large Feature 2 -->
+            <div class="feature-card bento-item-large">
+                <div class="icon-box text-white mb-4"><i class="fas fa-wrench"></i></div>
+                <h3 class="fw-bold mb-3 text-white">Predictive Maintenance Algorithms</h3>
+                <p class="text-light opacity-75 fs-5">CargoERP calculates dynamic maintenance schedules based on vessel capacity profiles, flagging ships for service well before catastrophic mechanical failures occur.</p>
+            </div>
+
+            <!-- Small Feature 3 -->
+            <div class="feature-card">
+                <div class="icon-box text-white mb-4"><i class="fas fa-file-invoice-dollar"></i></div>
+                <h4 class="fw-bold mb-2 text-white">Automated Billing Engine</h4>
+                <p class="text-light opacity-75">Generate intelligent client invoices instantly, automatically calculating operational overhead and service fees with zero manual data entry.</p>
+            </div>
+
+            <!-- Small Feature 4 -->
+            <div class="feature-card">
+                <div class="icon-box text-white mb-4"><i class="fas fa-users-cog"></i></div>
+                <h4 class="fw-bold mb-2 text-white">Dynamic Crew Rosters</h4>
+                <p class="text-light opacity-75">Seamlessly assign, rotate, and manage crew members across vessels with smart conflict-resolution and real-time certification tracking.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits Section -->
+<section class="saas-section bg-white" id="benefits">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-dark" style="letter-spacing: -1px;">Measurable Impact</h2>
+            <p class="lead text-muted mx-auto" style="max-width: 600px;">Adopting CargoERP delivers immediate, verifiable improvements across all tiers of your maritime operation.</p>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-lg-3 col-md-6">
+                <div class="p-4 border border-light rounded-4 shadow-sm h-100 corp-card">
+                    <div class="display-4 text-primary fw-bold mb-3">40%</div>
+                    <h5 class="fw-bold">Faster Incident Resolution</h5>
+                    <p class="text-muted mb-0">NLP auto-prioritizes critical 'fire' or 'leak' reports, ensuring zero delay in emergency dispatch.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="p-4 border border-light rounded-4 shadow-sm h-100 corp-card">
+                    <div class="display-4 text-primary fw-bold mb-3">15%</div>
+                    <h5 class="fw-bold">Reduced Operating OpEx</h5>
+                    <p class="text-muted mb-0">Financial ML anomaly detection flags irregular expenses, cutting out fraud and billing mistakes.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="p-4 border border-light rounded-4 shadow-sm h-100 corp-card">
+                    <div class="display-4 text-primary fw-bold mb-3">100%</div>
+                    <h5 class="fw-bold">Audit-Ready Compliance</h5>
+                    <p class="text-muted mb-0">Immutable digital trails for every invoice, expenditure, and crew interaction natively stored.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="p-4 border border-light rounded-4 shadow-sm h-100 corp-card">
+                    <div class="display-4 text-primary fw-bold mb-3">24/7</div>
+                    <h5 class="fw-bold">Continuous Oversight</h5>
+                    <p class="text-muted mb-0">Always-on tracking provides complete visibility into fleet movements and active complaints globally, eliminating blind spots.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Whom For Section -->
+<section class="saas-section bg-light" id="whom-for">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-dark" style="letter-spacing: -1px;">Built For The Entire Fleet</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="saas-card p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-user-tie fa-2x text-primary me-3"></i>
+                        <h4 class="fw-bold mb-0">Fleet Managers</h4>
+                    </div>
+                    <p class="text-muted">Gain a bird's-eye view of total ships, active crew rosters, and pending NLP-flagged critical complaints in one streamlined command center.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="saas-card p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-hard-hat fa-2x text-success me-3"></i>
+                        <h4 class="fw-bold mb-0">Crew Members</h4>
+                    </div>
+                    <p class="text-muted">Access a simplified dashboard to instantly log mechanical failures, view assigned vessel details, and read fleet-wide safety broadcasts.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="saas-card p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-calculator fa-2x text-warning me-3"></i>
+                        <h4 class="fw-bold mb-0">Finance Teams</h4>
+                    </div>
+                    <p class="text-muted">Automatically track total fleet expenses against floating averages, catching anomalies and generating client invoices with calculated AI risks.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Infinite Scroll Testimonials -->
+<section id="testimonials" class="pt-5 pb-0 aurora-bg text-white border-top border-secondary overflow-hidden">
+    <div class="container pt-5 text-center">
+        <h2 class="display-5 fw-bold mb-2">Industry Voices</h2>
+        <p class="text-light opacity-75 mb-0">Hear from the logistics professionals commanding the seas.</p>
+    </div>
+    
+    <div class="marquee-wrapper mt-5">
+        <div class="marquee-content">
+            <!-- Primary Set -->
+            <div class="testimonial-card">
+                <div class="d-flex mb-3 text-warning"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="mb-4 text-light">"CargoERP fundamentally restructured how we view operational data. The AI forecaster alone identified efficiencies saving us 15% this quarter."</p>
+                <div class="mt-auto border-top border-secondary pt-3">
+                    <h6 class="fw-bold mb-0">Sarah Jenkins</h6>
+                    <small class="text-light opacity-50">CTO, Stella Marine</small>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="d-flex mb-3 text-warning"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="mb-4 text-light">"The NLP triage system is a lifesaver. We had an engine leak reported, and the dashboard instantly flagged it as Critical, allowing immediate action."</p>
+                <div class="mt-auto border-top border-secondary pt-3">
+                    <h6 class="fw-bold mb-0">Capt. Marcus Vance</h6>
+                    <small class="text-light opacity-50">Fleet Commander</small>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="d-flex mb-3 text-warning"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="mb-4 text-light">"Switching from monolithic legacy software to this sleek NoSQL SaaS interface completely eliminated our database bottleneck issues."</p>
+                <div class="mt-auto border-top border-secondary pt-3">
+                    <h6 class="fw-bold mb-0">Elena Rostova</h6>
+                    <small class="text-light opacity-50">Head of IT, Global Freight</small>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="d-flex mb-3 text-warning"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="mb-4 text-light">"Tracking expenditures against ML-driven seasonal benchmarks gives our auditing team the confidence to scale the fleet without budget blind spots."</p>
+                <div class="mt-auto border-top border-secondary pt-3">
+                    <h6 class="fw-bold mb-0">David Chen</h6>
+                    <small class="text-light opacity-50">CFO, Oceanic Ops</small>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="d-flex mb-3 text-warning"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="mb-4 text-light">"Crew assignments take seconds now. The UI is so intuitive our dock workers adopted it with absolutely zero formal training required."</p>
+                <div class="mt-auto border-top border-secondary pt-3">
+                    <h6 class="fw-bold mb-0">Michael Torres</h6>
+                    <small class="text-light opacity-50">HR Manager</small>
+                </div>
+            </div>
+
+            <!-- Duplicated Set (For seamless infinite looping animation) -->
+            <div class="testimonial-card">
+                <div class="d-flex mb-3 text-warning"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="mb-4 text-light">"CargoERP fundamentally restructured how we view operational data. The AI forecaster alone identified efficiencies saving us 15% this quarter."</p>
+                <div class="mt-auto border-top border-secondary pt-3">
+                    <h6 class="fw-bold mb-0">Sarah Jenkins</h6>
+                    <small class="text-light opacity-50">CTO, Stella Marine</small>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="d-flex mb-3 text-warning"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="mb-4 text-light">"The NLP triage system is a lifesaver. We had an engine leak reported, and the dashboard instantly flagged it as Critical, allowing immediate action."</p>
+                <div class="mt-auto border-top border-secondary pt-3">
+                    <h6 class="fw-bold mb-0">Capt. Marcus Vance</h6>
+                    <small class="text-light opacity-50">Fleet Commander</small>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="d-flex mb-3 text-warning"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="mb-4 text-light">"Switching from monolithic legacy software to this sleek NoSQL SaaS interface completely eliminated our database bottleneck issues."</p>
+                <div class="mt-auto border-top border-secondary pt-3">
+                    <h6 class="fw-bold mb-0">Elena Rostova</h6>
+                    <small class="text-light opacity-50">Head of IT, Global Freight</small>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="d-flex mb-3 text-warning"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="mb-4 text-light">"Tracking expenditures against ML-driven seasonal benchmarks gives our auditing team the confidence to scale the fleet without budget blind spots."</p>
+                <div class="mt-auto border-top border-secondary pt-3">
+                    <h6 class="fw-bold mb-0">David Chen</h6>
+                    <small class="text-light opacity-50">CFO, Oceanic Ops</small>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="d-flex mb-3 text-warning"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="mb-4 text-light">"Crew assignments take seconds now. The UI is so intuitive our dock workers adopted it with absolutely zero formal training required."</p>
+                <div class="mt-auto border-top border-secondary pt-3">
+                    <h6 class="fw-bold mb-0">Michael Torres</h6>
+                    <small class="text-light opacity-50">HR Manager</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5 bg-primary text-center text-white" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;">
+    <div class="container py-4">
+        <h2 class="display-6 fw-bold mb-3">Ready to Modernize Your Fleet?</h2>
+        <p class="lead mb-4 opacity-75">Join the next generation of maritime enterprise software today.</p>
+        <a href="{{ url_for('signup') }}" class="btn btn-light btn-lg rounded-pill fw-bold px-5 py-3 text-primary shadow-sm">Create Admin Workspace</a>
+    </div>
+</section>
+
+<!-- Navbar Scroll Animation Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const nav = document.getElementById('publicNav');
+        if (nav) {
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

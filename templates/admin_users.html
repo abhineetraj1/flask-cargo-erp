@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Manage Users</h2>
+            <p class="text-muted mb-0">Register and allocate crew members to ships.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <div class="saas-card">
+                <h4 class="fw-bold mb-4">Add New User</h4>
+                <form method="POST" action="{{ url_for('admin_users') }}">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Full Name</label>
+                        <input type="text" class="form-control p-2" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email</label>
+                        <input type="email" class="form-control p-2" name="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Password</label>
+                        <input type="password" class="form-control p-2" name="password" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Role</label>
+                        <select class="form-select p-2" name="role">
+                            <option value="user">Crew Member (User)</option>
+                            <option value="admin">Administrator</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Allocate Ship</label>
+                        <select class="form-select p-2" name="allotted_ship">
+                            <option value="None">None (Unassigned)</option>
+                            {% for ship in ships %}
+                            <option value="{{ ship._id }}">{{ ship.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2 mt-2 fw-bold">Register User</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="table-responsive-wrapper">
+                <table class="table saas-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Allocated Ship</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for u in users %}
+                        <tr>
+                            <td><strong>{{ u.name }}</strong></td>
+                            <td>{{ u.email }}</td>
+                            <td>
+                                {% if u.role == 'admin' %}<span class="badge bg-primary-soft text-primary rounded-pill">Admin</span>
+                                {% else %}<span class="badge bg-success-soft text-success rounded-pill">Crew</span>{% endif %}
+                            </td>
+                            <td>{{ ship_map.get(u.allotted_ship, 'Unassigned') }}</td>
+                            <td>
+                                <a href="{{ url_for('edit_user', user_id=u._id) }}" class="btn btn-sm btn-outline-secondary"><i class="fas fa-edit"></i> Edit</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
